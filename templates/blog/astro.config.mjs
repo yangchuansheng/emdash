@@ -1,7 +1,7 @@
 import node from "@astrojs/node";
 import react from "@astrojs/react";
 import { defineConfig, fontProviders } from "astro/config";
-import emdash, { local } from "emdash/astro";
+import emdash from "emdash/astro";
 import { sqlite } from "emdash/db";
 import { Features } from "lightningcss";
 
@@ -29,10 +29,15 @@ export default defineConfig({
 		react(),
 		emdash({
 			database: sqlite({ url: "file:./data.db" }),
-			storage: local({
-				directory: "./uploads",
-				baseUrl: "/_emdash/api/media/file",
-			}),
+			storage: {
+				entrypoint: new URL("./sealos-storage.mjs", import.meta.url).href,
+				config: {
+					local: {
+						directory: "./uploads",
+						baseUrl: "/_emdash/api/media/file",
+					},
+				},
+			},
 		}),
 	],
 	fonts: [
